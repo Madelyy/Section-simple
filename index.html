@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <link rel="preload" as="image" href="resources/Background_image.svg">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -18,10 +20,19 @@
         margin: 0 auto;
         min-height: 100vh;
         background-color: #121826;
-        background-image: url("resources/Background_image.svg");
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
+      }
+
+      .bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
       }
 
       h1 {
@@ -41,14 +52,14 @@
 
       .container {
         text-align: center;
-        padding: 40px;
+        padding: 30px;
       }
 
       .cards {
         display: flex;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 5rem;
+        gap: 4rem;
       }
 
       .card {
@@ -58,7 +69,7 @@
         padding: 25px;
         border-radius: 15px;
         gap: 10px;
-        width: clamp(100px, 30%, 300px); 
+        width: clamp(250px, 30%, 300px);
         flex-shrink: 0;
         transition: transform 0.5s ease, box-shadow 0.5s ease;
       }
@@ -79,7 +90,7 @@
       }
       
       img {
-        display: flexbox;
+        display: block;
         width: 100%;
         height: 50%;
         border-radius: 15px;
@@ -136,6 +147,7 @@
   </head>
   <body>
     <main class = "container">
+      <img src="resources/Background_image.svg" class="bg" alt="">
       <div class="header">
         <h1>Quality feedbacks for<br>your SaaS products</h1>
         <p>The blocks & components you need</p>
@@ -147,6 +159,7 @@
           <p class = "body">Provide a comprehensive understanding of the customer experience.</p>
           <img 
             src = "resources/photo_2.png"
+            alt = "Feedback-image"
             width="267"
             height="193"
             decoding="async"
@@ -159,10 +172,10 @@
           <p class = "body">Avoid vague or open-ended questions that may not yield actionable insights.</p>
           <img 
             src = "resources/photo_1.png"
+            alt = "Discussion-image"
             width = "267"
             height = "193"
             decoding = "async"
-            fetchpriority = "high"  
           >
         </div>
         <div class = "card">
@@ -171,14 +184,13 @@
           <p class = "body">Communicate the changes or improvements you've made in response to their feedback.</p>
           <img 
             src = "resources/photo_3.png"
+            alt = "Presentation-image"
             width = "267"
             height = "193"
             decoding = "async"
-            fetchpriority = "high"  
           >
         </div>
       </div>  
-     </main>
-    </div>
+    </main>
   </body>
 </html>
